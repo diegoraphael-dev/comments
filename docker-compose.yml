@@ -1,0 +1,43 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: comments_app
+    ports:
+      - "8002:80"
+      - "5174:5173"
+    volumes:
+      - ./:/var/www/html
+    depends_on:
+      mysql:
+        condition: service_healthy
+    networks:
+      - comentarios_net
+
+  mysql:
+    image: mysql:8.4
+    container_name: comentarios_mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: comentarios
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_ROOT_HOST: "%"
+    ports:
+      - "3308:3306"
+    volumes:
+      - comentarios_mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-proot"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    networks:
+      - comentarios_net
+
+volumes:
+  comentarios_mysql_data:
+
+networks:
+  comentarios_net:
+    driver: bridge
