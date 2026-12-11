@@ -4,30 +4,18 @@ namespace App\Http\Controllers;
 
 use App\Models\Comment;
 use Illuminate\Http\Request;
+use Illuminate\Http\JsonResponse;
 
 class CommentController extends Controller
 {
-    public function index()
+    public function index(): JsonResponse
     {
-        $comments = Comment::with('user:id,name')
+        $comments = Comment::with('user')
             ->latest()
-            ->get()
-            ->map(fn (Comment $comment) => [
-                'id' => $comment->id,
-                'body' => $comment->body,
-                'created_at' => $comment->created_at,
-                'user' => ['name' => $comment->user->name],
-            ]);
+            ->get();
 
-        return response()->json(['comments' => $comments]);
+        return response()->json($comments);
     }
-
-// public function index()
-// {
-//     $comments = \App\Models\Comment::latest()->get();
-
-//     return view('comments.index', compact('comments'));
-// }
 
     public function store(Request $request)
     {
