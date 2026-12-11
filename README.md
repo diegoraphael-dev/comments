@@ -66,3 +66,4 @@ docker compose exec app npm run dev -- --host 0.0.0.0
 Este pacote contém o código-fonte da aplicação, não a pasta `vendor` nem `node_modules`. Essas dependências são instaladas pelos comandos acima.
 # comments
 # comments
+# comments
